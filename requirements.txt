@@ -1,0 +1,11 @@
+# Runtime dependencies for the Vercel deployment only (the API function).
+# Test tools (pytest, httpx, moto) stay in backend/requirements.txt: they are not needed online
+# and moto alone would push the function past Vercel's size limit.
+fastapi>=0.115
+pydantic>=2.7
+email-validator>=2.1
+dnspython>=2.9.2
+boto3>=1.35
+python-multipart>=0.0.9
+python-dotenv>=1.0
+PyJWT>=2.8

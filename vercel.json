@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "cd frontend && npm install && npm run build",
+  "installCommand": "echo skip",
+  "outputDirectory": "frontend/dist",
+  "build": { "env": { "VITE_API_BASE_URL": "/_api" } },
+  "functions": {
+    "api/index.py": { "includeFiles": "backend/*.py", "maxDuration": 30 }
+  },
+  "rewrites": [
+    { "source": "/_api/:path*", "destination": "/api/index" },
+    { "source": "/:path*", "destination": "/index.html" }
+  ]
+}

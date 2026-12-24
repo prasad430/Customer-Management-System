@@ -1,0 +1,152 @@
+/* Admin dashboard: built from the same colours, cards and buttons as the customer pages. */
+
+body.modal-open { overflow: hidden; }
+
+.admin-header .admin-user { display: flex; align-items: center; gap: 1rem; margin-left: auto; padding-right: 2rem; font-size: 1.1rem; }
+.admin-header .admin-user .btn { height: 2.8rem; background: rgba(255, 255, 255, 0.92); text-shadow: none; }
+
+.admin-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.8rem; align-items: start; }
+.admin-nav { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem; background: rgba(253, 246, 250, 0.9); }
+.admin-nav-item { padding: 0.85rem 1rem; border-radius: 0.8rem; color: var(--navy); font-size: 1.1rem; font-weight: 600; text-decoration: none; }
+a.admin-nav-item:hover { background: #f4d9ea; }
+.admin-nav-item.on { background: var(--grad-primary); color: #fff; text-shadow: 0 1px 2px rgba(130, 0, 55, 0.35); }
+
+/* ---- list header with the Add button ---- */
+.menu-header .btn-add {
+  margin-left: auto;
+  min-width: 9.5rem;
+  background: #fff;
+  color: var(--header-start);
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.menu-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; padding: 1rem 1.75rem 0; }
+.menu-search { margin-left: 0; width: min(20rem, 100%); height: 3rem; background: #fff; border: 1.5px solid #dccbdd; box-shadow: none; }
+
+.segmented { display: inline-flex; padding: 0.25rem; border: 1.5px solid #dccbdd; border-radius: 0.9rem; background: rgba(255, 255, 255, 0.82); }
+.segment { min-height: 2.4rem; padding: 0 1.1rem; border: 0; border-radius: 0.65rem; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
+.segment.on { background: var(--grad-primary); color: #fff; }
+
+/* ---- table ---- */
+.menu-table { min-width: 52rem; table-layout: auto; }
+.menu-table th { height: 3.4rem; font-size: 1.15rem; }
+.menu-table th, .menu-table td { padding-left: 1.2rem !important; text-align: left; }
+.menu-table td { padding-top: 0.8rem; padding-bottom: 0.8rem; font-size: 1.1rem; }
+.menu-table .num-cell { width: 5.5rem; min-width: 5.5rem; padding-left: 1.75rem !important; font-size: 1.2rem; }
+.menu-table .name-cell { min-width: 9rem; font-size: 1.2rem; font-weight: 700; overflow-wrap: break-word; } /* not `anywhere`: that lets the column shrink to one letter */
+.menu-table .url-cell code { display: block; max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; color: var(--muted); }
+.menu-table .row-inactive .name-cell, .menu-table .row-inactive td:nth-child(4) { opacity: 0.6; }
+.menu-table th:last-child { color: var(--purple); }
+.menu-table td:last-child { width: 1%; padding-right: 1.2rem; }
+.menu-table .actions { gap: 0.6rem; flex-wrap: wrap; min-width: 17rem; } /* a main menu has four buttons: two lines when the table is narrow */
+.menu-table .btn { min-width: 0; height: 2.7rem; padding: 0 0.9rem; font-size: 1.02rem; gap: 0.45rem; }
+
+.status-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 1rem; font-weight: 700; }
+.status-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: currentColor; }
+.status-active { background: #e4f8ec; color: #12652f; }
+.status-inactive { background: #eceaf2; color: #4d4674; }
+
+.spinner { display: inline-block; width: 1.1rem; height: 1.1rem; margin-right: 0.7rem; vertical-align: -0.15rem; border: 3px solid #dccbdd; border-top-color: var(--pink); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- dialogs ---- */
+.modal-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem; background: rgba(40, 14, 52, 0.55); overflow-y: auto; }
+.modal { width: min(36rem, 100%); max-height: calc(100vh - 2rem); overflow-y: auto; padding: 1.6rem 1.75rem 1.4rem; background: #fdf6fa; }
+.modal-title { margin: 0 0 1.1rem; font-size: 1.6rem; color: var(--navy); }
+.modal-text { margin: 0 0 1.3rem; font-size: 1.1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.8rem; margin-top: 1.3rem; }
+.modal-actions .btn { min-width: 8rem; }
+.btn-save { background: var(--grad-primary); color: #fff; box-shadow: 0 0.4rem 0.9rem rgba(236, 50, 110, 0.3); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; filter: none; }
+
+.menu-form { display: grid; gap: 1rem; }
+.menu-form-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.9rem; }
+.input-wrap.plain { padding-left: 0.9rem; }
+.input-wrap select { flex: 1; min-width: 0; height: 100%; padding: 0 0.6rem 0 0; border: 0; outline: 0; background: transparent; font-size: 1.06rem; cursor: pointer; }
+.input-wrap input[type="number"] { appearance: textfield; }
+.field-hint { display: block; margin: 0.35rem 0 0 0.2rem; color: var(--muted); font-size: 0.9rem; }
+.form-error { margin: 0; padding: 0.7rem 0.9rem; border-radius: 0.7rem; background: #ffe6ec; color: var(--error-text); font-weight: 700; overflow-wrap: anywhere; }
+.form-note { margin: 0; padding: 0.7rem 0.9rem; border-radius: 0.7rem; background: #efe9ff; color: #3b2a8c; font-weight: 700; }
+
+/* ---- sign in ---- */
+.login-card { width: min(28rem, 100%); margin: 1rem auto; overflow: hidden; background: rgba(253, 246, 250, 0.92); }
+.login-form { display: grid; gap: 1rem; padding: 1.5rem 1.75rem 1.75rem; }
+.login-submit { min-width: 0; width: 100%; }
+a.btn { text-decoration: none; text-align: center; }
+.login-tabs { display: flex; border-bottom: 1px solid rgba(60, 40, 90, 0.18); }
+.login-tabs > * { flex: 1; padding: 0.8rem 1rem; text-align: center; font-weight: 700; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+.login-tabs [aria-current="page"] { color: #3b2a8c; border-bottom-color: #3b2a8c; }
+.login-tabs a:hover, .login-tabs a:focus-visible { color: #3b2a8c; background: rgba(91, 33, 182, 0.08); }
+.form-hint { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+@media (max-width: 1000px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-nav { flex-direction: row; flex-wrap: wrap; }
+  .input-wrap select, .input-wrap input { font-size: 16px; }
+}
+
+@media (max-width: 640px) {
+  .admin-header { height: auto; padding-bottom: 0.8rem; flex-wrap: wrap; row-gap: 0.6rem; }
+  .admin-header .admin-user { margin-left: 0; padding-right: 0; flex-basis: 100%; justify-content: space-between; }
+  .menu-form-row { grid-template-columns: 1fr; }
+  .menu-toolbar { padding: 0.8rem 1rem 0; }
+  .menu-header .btn-add { margin-left: 0; }
+  .modal-actions .btn { flex: 1; }
+  .btn-save, .modal-actions .btn { height: 44px; }
+}
+
+.menu-table th .th { padding-left: 0 !important; }
+
+/* ---- the bar above the customer manager ---- */
+.admin-bar-wrap { width: min(90rem, 100% - 2rem); margin: 0.9rem auto 0; }
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; padding: 0.5rem 0.9rem; background: rgba(253, 246, 250, 0.92); }
+.admin-bar nav { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.admin-bar .admin-nav-item { padding: 0.55rem 0.95rem; font-size: 1.05rem; }
+.admin-bar-user { display: flex; align-items: center; gap: 0.8rem; font-size: 1.05rem; }
+.admin-bar-user .btn { height: 2.6rem; }
+
+/* ---- enquiries ---- */
+.enquiry-count { margin-left: auto; padding: 0.35rem 1rem; border-radius: 999px; background: #fff; color: var(--header-start); font-weight: 700; }
+.enquiry-table { min-width: 64rem; }
+.enquiry-table td { vertical-align: top; }
+.enquiry-contact { display: grid; gap: 0.2rem; }
+.enquiry-contact a { color: var(--navy); overflow-wrap: anywhere; }
+.enquiry-request { max-width: 22rem; }
+.enquiry-request span { display: block; overflow-wrap: anywhere; }
+.enquiry-message { margin-top: 0.3rem; color: var(--muted); font-size: 1rem; white-space: pre-wrap; }
+.enquiry-table td:last-child { white-space: normal; }
+
+@media (max-width: 640px) {
+  .admin-bar-wrap { width: calc(100% - 24px); }
+  .admin-bar-user { flex-basis: 100%; justify-content: space-between; }
+}
+
+/* ---- menu tree and users ---- */
+.menu-header-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-left: auto; }
+.menu-name-wrap { display: inline-flex; align-items: center; gap: 0.5rem; }
+.row-sub .menu-name-wrap { padding-left: 2.4rem; }
+.row-sub { background: rgba(255, 255, 255, 0.35); }
+.sub-mark { color: var(--muted); }
+.fold-btn { display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 0; border-radius: 0.5rem; background: transparent; color: inherit; cursor: pointer; }
+.fold-btn:hover { background: rgba(91, 33, 182, 0.12); }
+.fold-btn svg { transition: transform 0.15s; }
+.fold-btn.open svg { transform: rotate(90deg); }
+.fold-spacer { display: inline-block; width: 1.9rem; }
+.child-count { padding: 0.1rem 0.6rem; border-radius: 999px; background: #efe9ff; color: #3b2a8c; font-size: 0.85rem; font-weight: 700; }
+.fold-all { height: 2.6rem; }
+.toolbar-note { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1 1 18rem; }
+.role-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.role-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.3rem 0.15rem 0.7rem; border-radius: 999px; background: #efe9ff; color: #3b2a8c; font-weight: 700; }
+.status-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; }
+.user-table .status-toggle { min-width: 0; height: 2.3rem; padding: 0 0.9rem; font-size: 1rem; }
+.role-chip.role-admin { background: #ffe3ec; color: #8a1c3c; }
+.role-chip button { width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.role-chip button:hover { background: rgba(0, 0, 0, 0.12); }
+.role-none { color: var(--muted); }
+.role-add select { height: 2.6rem; border-radius: 0.6rem; border: 1.5px solid #cdbfe0; background: #fff; padding: 0 0.5rem; }
+.date-cell { white-space: nowrap; }
+@media (max-width: 700px) { .row-sub .menu-name-wrap { padding-left: 1rem; } }
+
+.login-forgot { display: inline-block; margin-top: 0.45rem; font-weight: 700; color: #3b2a8c; }
+.login-forgot:hover { text-decoration: underline; }

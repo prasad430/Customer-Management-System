@@ -1,0 +1,42 @@
+# Secrets — never commit
+.env
+.env.local
+.env-admin
+*.env.local
+
+# Backups written by seed_menus.py --dropdowns --apply
+menus-backup-*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Playwright output
+playwright-report/
+test-results/
+
+# Local image storage (images belong in S3, not on disk)
+uploads/
+*.jpg
+*.png
+*.webp
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# The app's own UI artwork is source, not uploaded data
+!frontend/src/assets/*.webp
+!frontend/src/assets/*.jpg
+
+# Values for the Vercel deployment (never upload or commit)
+deploy.env.local
